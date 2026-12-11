@@ -1,4 +1,4 @@
-name: wine-stable install test
+name: cask install test
 
 on:
   push:
@@ -6,6 +6,9 @@ on:
       - '**.md'
   pull_request:
   workflow_dispatch:
+
+# sublime-text: app in /Applications with a binary link
+# temurin:      pkg installed in /Library with root privilege
 
 jobs:
 
@@ -23,14 +26,14 @@ jobs:
         id: action
         with:
           cache: workflow
-          tools: wine-stable
+          tools: sublime-text temurin
           path: /Applications /Library
           verbose: true
       - id: test
         run: |
-          echo $PATH
-          which wine
-          wine --version
+          which subl
+          subl --version
+          /usr/libexec/java_home -v 27
           test "${{ steps.action.outputs.cache-hit }}" != true
 
   cached:
@@ -55,13 +58,13 @@ jobs:
         uses: ./
         with:
           cache: workflow
-          tools: wine-stable
+          tools: sublime-text temurin
           path: /Applications /Library
           verbose: true
       - id: test
         if: steps.check.outputs.continue == 'yes'
         run: |
-          echo $PATH
-          which wine
-          wine --version
+          which subl
+          subl --version
+          /usr/libexec/java_home -v 27
           test "${{ steps.action.outputs.cache-hit }}" == true
